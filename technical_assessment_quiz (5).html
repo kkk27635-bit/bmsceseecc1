@@ -1,0 +1,4032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Assessment Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CUSTOMIZABLE COLOR & THEME VARIABLES (BMSCE LMS Dark Theme)
+       Edit these values to change button, text, or card colors!
+       ============================================================ */
+    :root {
+      /* Backgrounds & Surfaces */
+      --bg-page: #121214;
+      --bg-card: #18181b;
+      --bg-option: #1c1c21;
+      --bg-option-hover: #222228;
+      --bg-option-selected: rgba(216, 180, 254, 0.1);
+      --bg-code: #121214;
+
+      /* Borders */
+      --border-subtle: #2e2e36;
+      --border-hover: #454552;
+      --border-option: #2e2e36;
+      --border-option-selected: #d8b4fe;
+      --border-btn-secondary: #3f3f46;
+
+      /* Text Colors */
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --text-on-accent: #121214;
+
+      /* Primary Accent (Lavender / Lilac) */
+      --accent: #d8b4fe;
+      --accent-hover: #e9d5ff;
+
+      /* Buttons */
+      --btn-prev-bg: #18181b;
+      --btn-prev-hover: #27272a;
+      --btn-prev-text: #f4f4f5;
+
+      --btn-next-bg: #d8b4fe;
+      --btn-next-hover: #e9d5ff;
+      --btn-next-text: #121214;
+
+      --btn-submit-bg: #d8b4fe;
+      --btn-submit-hover: #e9d5ff;
+      --btn-submit-text: #121214;
+
+      /* Question Navigator Palette */
+      --nav-unanswered-bg: #1c1c21;
+      --nav-unanswered-border: #2e2e36;
+      --nav-unanswered-text: #a1a1aa;
+
+      --nav-answered-bg: rgba(34, 197, 94, 0.16);
+      --nav-answered-border: rgba(34, 197, 94, 0.4);
+      --nav-answered-text: #4ade80;
+
+      --nav-active-bg: #d8b4fe;
+      --nav-active-border: #d8b4fe;
+      --nav-active-text: #121214;
+
+      /* Badges & Status */
+      --badge-purple-bg: rgba(192, 132, 252, 0.12);
+      --badge-purple-border: rgba(192, 132, 252, 0.3);
+      --badge-purple-text: #d8b4fe;
+
+      --badge-green-bg: rgba(34, 197, 94, 0.14);
+      --badge-green-border: rgba(34, 197, 94, 0.35);
+      --badge-green-text: #4ade80;
+
+      --badge-points-bg: #1c1c21;
+      --badge-points-border: #2e2e36;
+      --badge-points-text: #a1a1aa;
+
+      /* Semantic States */
+      --status-saved: #4ade80;
+      --status-saving: #d8b4fe;
+      --status-warning: #f87171;
+      --review-correct-bg: rgba(34, 197, 94, 0.12);
+      --review-correct-border: rgba(34, 197, 94, 0.45);
+      --review-correct-text: #4ade80;
+      --review-wrong-bg: rgba(248, 113, 113, 0.12);
+      --review-wrong-border: rgba(248, 113, 113, 0.45);
+      --review-wrong-text: #f87171;
+
+      /* Sizing & Shadows */
+      --radius-card: 10px;
+      --radius-md: 8px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ============================================================
+       BASE RESET & LAYOUT
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+
+    *::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+      width: 0;
+      height: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ============================================================
+       1. TOP HEADER BAR
+       ============================================================ */
+    .top-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: -4px;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .banner-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .banner-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       2. STATUS & PROGRESS BAR CARD
+       ============================================================ */
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .question-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .progress-pct {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+
+    .timer-badge.warning {
+      color: var(--status-warning);
+      border-color: var(--review-wrong-border);
+      background-color: var(--review-wrong-bg);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: var(--bg-option);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--status-saved);
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-green-bg);
+      border: 1px solid var(--badge-green-border);
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--status-saved);
+    }
+
+    .save-status.saving {
+      color: var(--status-saving);
+      background-color: var(--badge-purple-bg);
+      border-color: var(--badge-purple-border);
+    }
+
+    .save-status.saving .save-dot {
+      background-color: var(--status-saving);
+    }
+
+    /* ============================================================
+       3. SECTION HEADER CARD
+       ============================================================ */
+    .section-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+    }
+
+    .section-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .section-description {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .section-right {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Pills / Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      width: fit-content;
+    }
+
+    .pill-points {
+      background-color: var(--badge-points-bg);
+      color: var(--badge-points-text);
+      border: 1px solid var(--badge-points-border);
+    }
+
+    .pill-tech,
+    .pill-analytical {
+      background-color: var(--badge-purple-bg);
+      color: var(--badge-purple-text);
+      border: 1px solid var(--badge-purple-border);
+    }
+
+    /* ============================================================
+       4. MAIN QUESTION CARD
+       ============================================================ */
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .code-block {
+      display: block;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: #e4e4e7;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .option-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-option);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-card:hover:not(:disabled) {
+      background-color: var(--bg-option-hover);
+      border-color: var(--border-hover);
+    }
+
+    .option-card:active:not(:disabled) {
+      transform: scale(0.996);
+    }
+
+    .option-card.selected {
+      background-color: var(--bg-option-selected);
+      border-color: var(--border-option-selected);
+    }
+
+    .option-card.review-correct {
+      background-color: var(--review-correct-bg);
+      border-color: var(--review-correct-border);
+    }
+
+    .option-card.review-wrong {
+      background-color: var(--review-wrong-bg);
+      border-color: var(--review-wrong-border);
+    }
+
+    .option-radio {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--accent);
+    }
+
+    .option-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      transform: scale(0);
+      transition: transform 0.15s ease;
+    }
+
+    .option-card.selected .option-radio::after {
+      transform: scale(1);
+    }
+
+    .option-label {
+      flex: 1;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .option-label.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .review-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .review-tag.correct {
+      background-color: var(--badge-green-bg);
+      border: 1px solid var(--badge-green-border);
+      color: var(--review-correct-text);
+    }
+
+    .review-tag.wrong {
+      background-color: var(--review-wrong-bg);
+      border: 1px solid var(--review-wrong-border);
+      color: var(--review-wrong-text);
+    }
+
+    /* Navigation Footer & Buttons */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+      min-height: 38px;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      min-height: 32px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .subtle-dot-btn {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      min-height: 0;
+      border-radius: 50%;
+      background-color: var(--border-subtle);
+      border: none;
+      opacity: 0.35;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .subtle-dot-btn:hover {
+      opacity: 0.9;
+      background-color: var(--text-muted);
+    }
+
+    .btn-prev {
+      background-color: var(--btn-prev-bg);
+      color: var(--btn-prev-text);
+      border-color: var(--border-btn-secondary);
+    }
+
+    .btn-prev:hover:not(:disabled) {
+      background-color: var(--btn-prev-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-next,
+    .btn-submit {
+      background-color: var(--btn-next-bg);
+      color: var(--btn-next-text);
+      font-weight: 700;
+    }
+
+    .btn-next:hover:not(:disabled),
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--btn-next-hover);
+    }
+
+    /* ============================================================
+       5. BOTTOM QUESTION NAVIGATOR PALETTE
+       ============================================================ */
+    .navigator-card {
+      padding: 14px 18px;
+    }
+
+    .navigator-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-swatch.unanswered {
+      background-color: var(--nav-unanswered-bg);
+      border: 1px solid var(--nav-unanswered-border);
+    }
+
+    .legend-swatch.answered {
+      background-color: var(--nav-answered-bg);
+      border: 1px solid var(--nav-answered-border);
+    }
+
+    .legend-swatch.active {
+      background-color: var(--nav-active-bg);
+      border: 1px solid var(--nav-active-border);
+    }
+
+    .navigator-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--nav-unanswered-border);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: var(--nav-unanswered-bg);
+      color: var(--nav-unanswered-text);
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+    }
+
+    .nav-btn.answered {
+      background-color: var(--nav-answered-bg);
+      border-color: var(--nav-answered-border);
+      color: var(--nav-answered-text);
+    }
+
+    .nav-btn.active {
+      background-color: var(--nav-active-bg);
+      border-color: var(--nav-active-border);
+      color: var(--nav-active-text);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       6. RESULTS SUMMARY SCREEN
+       ============================================================ */
+    .results-card {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .results-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background-color: var(--badge-green-bg);
+      border: 1px solid var(--badge-green-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--review-correct-text);
+    }
+
+    .results-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .results-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-value.success {
+      color: var(--review-correct-text);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       7. FLOATING "STOP SHARING SCREEN" BAR
+       ============================================================ */
+    .screen-share-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 12px;
+      background-color: #363638;
+      border: 1px solid #4a4a4e;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      font-size: 0.8rem;
+      color: #f1f3f4;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+    }
+
+    .share-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .share-grip {
+      display: inline-flex;
+      gap: 2px;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .share-grip span {
+      width: 2px;
+      height: 11px;
+      background-color: #d1d5db;
+      border-radius: 1px;
+    }
+
+    .btn-stop-share {
+      background-color: #d2e3fc;
+      color: #1a73e8;
+      border: none;
+      border-radius: 9999px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-stop-share:hover {
+      background-color: #aecbfa;
+    }
+
+    .btn-hide-share {
+      background: transparent;
+      border: none;
+      color: #e8eaed;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 4px 4px;
+      border-radius: 4px;
+    }
+
+    .btn-hide-share:hover {
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       8. POST-SUBMIT "FULLSCREEN REQUIRED" OVERLAY & TOAST
+       ============================================================ */
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background-color: rgba(18, 18, 20, 0.96);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .fullscreen-modal {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 28px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .fs-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .fs-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .fs-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-fs-continue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-fs-continue:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .submit-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 980;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 310px;
+      padding: 12px 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .submit-toast svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .submit-toast {
+        bottom: 68px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE ADJUSTMENTS
+       ============================================================ */
+    @media (max-width: 560px) {
+      body {
+        padding: 12px 10px 36px;
+      }
+
+      .card {
+        padding: 15px 16px;
+      }
+
+      .header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .section-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .card-footer .btn {
+        flex: 1;
+        padding: 10px 12px;
+      }
+
+      .nav-btn {
+        font-size: 0.78rem;
+      }
+
+      .navigator-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+
+    /* Compact Question Navigator Grid */
+    .navigator-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-start;
+    }
+
+    .nav-btn {
+      width: 34px;
+      height: 34px;
+      aspect-ratio: auto;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      padding: 0;
+    }
+
+    /* ============================================================
+       9. STAGE 2: CODING PROBLEMS WORKSPACE (A - F)
+       ============================================================ */
+    .coding-workspace {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      padding-top: 28px;
+      padding-bottom: 36px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .coding-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .coding-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .coding-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--border-btn-secondary);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .coding-back-btn:hover {
+      background-color: var(--btn-prev-hover);
+      color: var(--text-primary);
+    }
+
+    .coding-contest-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .problem-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .problem-tab {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .problem-tab:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .problem-tab.solved {
+      background-color: transparent;
+      border: 1.5px solid #22c55e;
+      color: #f4f4f5;
+    }
+
+    .problem-tab.solved::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .problem-tab.active {
+      background-color: #38bdf8;
+      border-color: #38bdf8;
+      color: #0c192c;
+      font-weight: 800;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+
+    .problem-tab.solved.active {
+      background-color: #38bdf8;
+      border: 1.5px solid #22c55e;
+      color: #0c192c;
+    }
+
+    .coding-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coding-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(320px, 46%) 1fr;
+      min-height: calc(100vh - 54px);
+    }
+
+    /* Left Pane: Description */
+    .coding-desc-pane {
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      overflow-y: auto;
+      padding: 20px 22px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .desc-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .desc-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .desc-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .desc-body {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .desc-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .desc-box {
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .desc-example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .desc-explanation {
+      background-color: var(--badge-purple-bg);
+      border: 1px solid var(--badge-purple-border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      line-height: 1.5;
+    }
+
+    /* Right Pane: Editor & Tests */
+    .coding-editor-pane {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      min-height: 0;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editor-area-wrap {
+      flex: 1;
+      display: flex;
+      min-height: 360px;
+      background-color: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .code-editor-stack {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background-color: var(--bg-page);
+    }
+
+    .code-highlight,
+    .code-editor {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+      border: none;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .code-highlight {
+      pointer-events: none;
+      color: #d4d4d4;
+      background-color: transparent;
+      z-index: 1;
+    }
+
+    .code-editor {
+      resize: none;
+      background: transparent;
+      color: transparent;
+      caret-color: var(--accent);
+      z-index: 2;
+    }
+
+    .code-editor::selection {
+      background-color: rgba(216, 180, 254, 0.25);
+    }
+
+    .tok-kw { color: #569cd6; font-weight: 500; }
+    .tok-fn { color: #dcdcaa; }
+    .tok-str { color: #ce9178; }
+    .tok-num { color: #b5cea8; }
+    .tok-com { color: #6a9955; font-style: italic; }
+
+    .line-numbers {
+      width: 44px;
+      padding: 14px 8px;
+      background-color: var(--bg-page);
+      border-right: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    .test-panel {
+      height: 195px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      padding-bottom: 42px;
+    }
+
+    .test-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .test-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .test-tab.active {
+      background-color: var(--bg-option);
+      color: var(--text-primary);
+    }
+
+    .test-content {
+      flex: 1;
+      padding: 10px 14px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+    }
+
+    .custom-input-area {
+      width: 100%;
+      height: 76px;
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      resize: none;
+      outline: none;
+    }
+
+    .output-msg {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+    }
+
+    .output-msg.pass {
+      color: var(--badge-green-text);
+    }
+
+    .lc-verdict-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .lc-verdict-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #22c55e;
+    }
+
+    .lc-verdict-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .lc-stats-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lc-stat-card {
+      flex: 1;
+      min-width: 110px;
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .lc-stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .lc-stat-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .lc-stat-value span {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .lc-io-block {
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .lc-io-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .lc-io-box {
+      background-color: var(--bg-option);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 820px) {
+      .coding-split {
+        grid-template-columns: 1fr;
+        grid-template-rows: 42% 58%;
+      }
+      .coding-desc-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    /* ============================================================
+       10. BMSCE LMS CONTEST ENDED LANDING PAGE
+       ============================================================ */
+    .lms-landing {
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 56px 1fr;
+      background-color: #101013;
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .lms-topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background-color: #141418;
+      border-bottom: 1px solid #26262e;
+      gap: 16px;
+    }
+
+    .lms-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #f4f4f5;
+      min-width: 185px;
+    }
+
+    .lms-brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background-color: #d8b4fe;
+      color: #121214;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .lms-search {
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #1a1a1f;
+      border: 1px solid #2a2a33;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      color: #71717a;
+    }
+
+    .lms-search kbd {
+      background-color: #27272f;
+      color: #a1a1aa;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .lms-top-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .lms-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      background-color: #1a1a1f;
+      border: 1px solid #2e2e36;
+      color: #f4f4f5;
+    }
+
+    .lms-chip.streak { border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+    .lms-chip.xp { border-color: rgba(250, 204, 21, 0.35); color: #fde047; }
+
+    .lms-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #27272f;
+      border: 1px solid #3f3f46;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #f4f4f5;
+    }
+
+    .lms-sidebar {
+      background-color: #141418;
+      border-right: 1px solid #26262e;
+      padding: 14px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lms-nav-group {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #71717a;
+      padding: 12px 10px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lms-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #a1a1aa;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .lms-nav-item:hover {
+      background-color: #1c1c22;
+      color: #f4f4f5;
+    }
+
+    .lms-nav-item.active {
+      background-color: rgba(216, 180, 254, 0.12);
+      color: #f4f4f5;
+      border-left: 2px solid #d8b4fe;
+    }
+
+    .lms-main {
+      overflow-y: auto;
+      padding: 22px 28px 60px;
+      background-color: #101013;
+    }
+
+    .lms-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #a1a1aa;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 12px;
+      padding: 0;
+    }
+
+    .lms-back-link:hover { color: #f4f4f5; }
+
+    .lms-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .lms-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .lms-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f4f4f5;
+    }
+
+    .lms-ended-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background-color: #23232a;
+      border: 1px solid #3f3f46;
+      color: #d4d4d8;
+    }
+
+    .lms-subtitle {
+      font-size: 0.76rem;
+      color: #a1a1aa;
+    }
+
+    .lms-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background-color: #18181b;
+      border: 1px solid #2e2e36;
+      border-radius: 8px;
+      color: #f4f4f5;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lms-btn-outline:hover { background-color: #222228; }
+
+    .lms-tabs {
+      display: inline-flex;
+      background-color: #18181b;
+      border: 1px solid #26262e;
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 18px;
+    }
+
+    .lms-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a1a1aa;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .lms-tab.active {
+      background-color: #27272f;
+      color: #f4f4f5;
+    }
+
+    .lms-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .lms-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lms-card {
+      background-color: #151519;
+      border: 1px solid #26262e;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .lms-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f4f4f5;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lms-rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+      font-size: 0.78rem;
+      color: #d4d4d8;
+      margin-bottom: 14px;
+    }
+
+    .lms-proctor-banner {
+      background-color: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .lms-proctor-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .lms-proctor-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lms-proctor-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background-color: #18181b;
+      border: 1px solid #2e2e36;
+      color: #e4e4e7;
+    }
+
+    .lms-status-box {
+      background-color: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .lms-status-reg {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+
+    .lms-status-rank {
+      font-size: 0.78rem;
+      color: #d4d4d8;
+      margin-bottom: 8px;
+    }
+
+    .lms-status-done {
+      font-size: 0.74rem;
+      color: #86efac;
+    }
+
+    .lms-integrity-score {
+      color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .lms-integrity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .lms-integrity-box {
+      background-color: #1a1a1f;
+      border: 1px solid #2a2a33;
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .lms-integrity-num {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f4f4f5;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .lms-integrity-num.warn { color: #fbbf24; }
+
+    .lms-integrity-lbl {
+      font-size: 0.68rem;
+      color: #a1a1aa;
+      margin-top: 2px;
+    }
+
+    .lms-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.76rem;
+    }
+
+    .lms-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a1a1aa;
+    }
+
+    .lms-detail-row strong {
+      color: #f4f4f5;
+      font-weight: 600;
+    }
+
+    .lms-quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lms-quick-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background-color: #18181b;
+      border: 1px solid #2a2a33;
+      border-radius: 8px;
+      color: #e4e4e7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .lms-quick-btn:hover { background-color: #222228; }
+
+    @media (max-width: 960px) {
+      .lms-landing { grid-template-columns: 1fr; }
+      .lms-sidebar { display: none; }
+      .lms-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       11. SAFE EXAM BROWSER HEADER & FOOTER
+       ============================================================ */
+    body {
+      padding-top: 44px;
+      padding-bottom: 56px;
+    }
+
+    .seb-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      z-index: 1200;
+      background-color: #f3f4f6;
+      border-bottom: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 12px;
+      color: #374151;
+      user-select: none;
+    }
+
+    .seb-menu-btn {
+      background: transparent;
+      border: none;
+      color: #374151;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .seb-menu-btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    .seb-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      z-index: 1200;
+      background-color: #f3f4f6;
+      border-top: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 14px;
+      gap: 14px;
+      color: #1f2937;
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+      font-size: 0.72rem;
+      user-select: none;
+    }
+
+    .seb-tray-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #1f2937;
+    }
+
+    .seb-lang {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #1f2937;
+      letter-spacing: 0.02em;
+    }
+
+    .seb-clock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.15;
+      font-size: 0.68rem;
+      color: #1f2937;
+      font-weight: 500;
+    }
+
+    .seb-power-btn {
+      background: transparent;
+      border: none;
+      color: #1f2937;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      margin-left: 2px;
+      border-radius: 4px;
+    }
+
+    .seb-power-btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    .screen-share-bar {
+      bottom: 44px;
+    }
+
+    /* ============================================================
+       12. SAFE EXAM BROWSER QUIT MODAL & LOGGED OUT SCREEN
+       ============================================================ */
+    .seb-quit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .seb-quit-dialog {
+      width: 100%;
+      max-width: 360px;
+      background-color: #f9fafb;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+    }
+
+    .seb-quit-header {
+      background-color: #e5e7eb;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1f2937;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .seb-quit-body {
+      padding: 18px 16px;
+      font-size: 0.84rem;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .seb-quit-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #111827;
+      outline: none;
+    }
+
+    .seb-quit-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .seb-quit-error {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: #dc2626;
+      min-height: 16px;
+    }
+
+    .seb-quit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: #f3f4f6;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .seb-dialog-btn {
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid #9ca3af;
+      background-color: #ffffff;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .seb-dialog-btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    .seb-dialog-btn.primary {
+      background-color: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .seb-dialog-btn.primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .seb-logged-out {
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      background-color: #111827;
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+    }
+
+    .seb-logged-out h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .seb-logged-out p {
+      font-size: 0.88rem;
+      color: #9ca3af;
+      max-width: 380px;
+    }
+
+    /* ============================================================
+       13. BMSCE LMS CONTESTS PAGE (After Exiting Safe Exam Browser)
+       ============================================================ */
+    .lms-contests-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #18181b;
+      border: 1px solid #26262e;
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .lms-contests-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #d4d4d8;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .lms-contests-tab.active {
+      background-color: #d8b4fe;
+      color: #121214;
+    }
+
+    .lms-contests-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .lms-contests-search {
+      width: 100%;
+      max-width: 360px;
+      background-color: #18181b;
+      border: 1px solid #2a2a33;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #f4f4f5;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .lms-contests-search::placeholder {
+      color: #71717a;
+    }
+
+    .lms-contests-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .lms-filter-pill {
+      background-color: #18181b;
+      border: 1px solid #2e2e36;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      color: #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .lms-contests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .lms-contest-card {
+      background-color: #151519;
+      border: 1px solid #26262e;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lms-contest-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lms-contest-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f4f4f5;
+      line-height: 1.35;
+    }
+
+    .lms-contest-meta {
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      margin-top: 4px;
+    }
+
+    .lms-contest-desc {
+      font-size: 0.74rem;
+      color: #71717a;
+      margin-top: 10px;
+    }
+
+    .lms-contest-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      margin-top: 10px;
+    }
+
+    .lms-contest-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .lms-tag-proctored {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .lms-contest-date {
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      margin-top: 10px;
+    }
+
+    .lms-view-details-btn {
+      width: 100%;
+      padding: 8px 12px;
+      background-color: #18181b;
+      border: 1px solid #2e2e36;
+      border-radius: 7px;
+      color: #f4f4f5;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lms-view-details-btn:hover {
+      background-color: #222228;
+    }
+
+    @media (max-width: 1080px) {
+      .lms-contests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .lms-contests-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Safe Exam Browser Top Header -->
+  <div class="seb-header" role="banner" aria-label="Safe Exam Browser Header">
+    <button type="button" class="seb-menu-btn" aria-label="Menu">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <main class="app-container">
+    <p class="top-note">Problems unlock after the quiz</p>
+
+    <!-- 1. Top Header Bar -->
+    <section class="card" aria-label="Quiz header">
+      <div class="header-bar">
+        <div class="header-left">
+          <h1 class="banner-title">Stage 1 of 2 &middot; Technical Assessment</h1>
+          <span class="pill pill-tech" id="header-section-badge">Technical Aptitude</span>
+        </div>
+        <div class="header-right">
+          <button type="button" class="subtle-dot-btn" id="goto-coding-btn" title="Coding Problems" aria-label="Go to Coding Problems"></button>
+          <button type="button" class="btn btn-submit btn-sm" id="header-submit-btn">Submit Quiz</button>
+        </div>
+      </div>
+      <p class="banner-subtitle">
+        Answer the quiz first (40 min). The coding problems unlock when you submit it or its time runs out. You can't come back to the quiz afterwards.
+      </p>
+    </section>
+
+    <!-- 2. Status & Progress Bar Card -->
+    <section class="card" id="status-card" aria-label="Quiz progress">
+      <div class="status-row">
+        <span class="question-counter" id="question-counter">Question 1 of 20</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="progress-pct" id="progress-pct">5%</span>
+          <span class="timer-badge" id="timer-badge" aria-label="Time remaining">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="timer-text">40:00</span>
+          </span>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="save-status" id="save-status">
+        <span class="save-dot" aria-hidden="true"></span>
+        <span id="save-text">All answers saved locally</span>
+      </div>
+    </section>
+
+    <!-- 3. Section Header Card -->
+    <section class="card section-card" id="section-card" aria-label="Current section">
+      <div class="section-left">
+        <span class="pill pill-tech" id="section-pill">Technical Aptitude</span>
+        <p class="section-description" id="section-description">
+          Programming concepts, DBMS, OS, networking fundamentals.
+        </p>
+      </div>
+      <div class="section-right" id="section-counter">Question 1 of 5 in this section</div>
+    </section>
+
+    <!-- 4. Main Question Card -->
+    <section class="card" id="question-card" aria-label="Current question">
+      <div class="question-meta">
+        <span class="pill pill-points">1 point</span>
+        <span class="pill pill-tech" id="question-section-pill">Technical Aptitude</span>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+      <div class="options-list" id="options-list" role="radiogroup" aria-label="Answer options"></div>
+
+      <div class="card-footer">
+        <button type="button" class="btn btn-prev" id="prev-btn">
+          &lsaquo; Previous
+        </button>
+        <button type="button" class="btn btn-next" id="next-btn">
+          Next &rsaquo;
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. Bottom Question Navigator Palette -->
+    <section class="card navigator-card" id="navigator-card" aria-label="Question navigator">
+      <div class="navigator-legend">
+        <span class="legend-item"><span class="legend-swatch unanswered"></span> Unanswered</span>
+        <span class="legend-item"><span class="legend-swatch answered"></span> Answered</span>
+        <span class="legend-item"><span class="legend-swatch active"></span> Current</span>
+      </div>
+      <div class="navigator-grid" id="navigator-grid"></div>
+    </section>
+  </main>
+
+  <!-- Floating Screen Share Control Bar -->
+  <div class="screen-share-bar" id="screen-share-bar" role="region" aria-label="Screen sharing status">
+    <div class="share-indicator">
+      <span class="share-grip" id="share-dot" aria-hidden="true"><span></span><span></span></span>
+      <span id="share-status-text">lms.bmsce.in is sharing your screen.</span>
+    </div>
+    <button type="button" class="btn-stop-share" id="stop-share-btn">Stop sharing</button>
+    <button type="button" class="btn-hide-share" id="hide-share-btn">Hide</button>
+  </div>
+
+  <!-- Post-Submit Toast -->
+  <div class="submit-toast hidden" id="submit-toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+    </svg>
+    <span>Quiz submitted! Your scores will be visible once the instructor releases them.</span>
+  </div>
+
+  <!-- Fullscreen Required Overlay -->
+  <div class="fullscreen-overlay hidden" id="fullscreen-overlay" role="dialog" aria-modal="true" aria-labelledby="fs-title">
+    <div class="fullscreen-modal">
+      <div class="fs-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+      </div>
+      <h2 class="fs-title" id="fs-title">Fullscreen Required</h2>
+      <p class="fs-desc">Your quiz has been submitted. Enter fullscreen mode to unlock and begin Stage 2: Coding Problems.</p>
+      <button type="button" class="btn-fs-continue" id="fs-continue-btn">Continue to Coding Problems</button>
+    </div>
+  </div>
+
+  <!-- Safe Exam Browser Bottom Taskbar Footer -->
+  <div class="seb-footer" role="contentinfo" aria-label="Safe Exam Browser Taskbar">
+    <div class="seb-tray-icons">
+      <!-- Battery Icon -->
+      <svg width="18" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+        <rect x="1" y="2" width="19" height="12" rx="2" stroke="#1f2937" stroke-width="1.6"/>
+        <rect x="3" y="4" width="13" height="8" rx="1" fill="#16a34a"/>
+        <rect x="21" y="5.5" width="2" height="5" rx="0.8" fill="#1f2937"/>
+      </svg>
+      <!-- Wi-Fi Icon -->
+      <svg width="15" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+        <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+        <circle cx="12" cy="20" r="1" fill="#1f2937"></circle>
+      </svg>
+      <!-- Muted Audio Icon -->
+      <svg width="15" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </div>
+    <span class="seb-lang">ENG</span>
+    <div class="seb-clock">
+      <span id="seb-time">16:00</span>
+      <span id="seb-date">01-01-2027</span>
+    </div>
+    <button type="button" class="seb-power-btn" id="seb-power-btn" aria-label="Quit Safe Exam Browser" title="Quit Safe Exam Browser">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        <line x1="12" y1="2" x2="12" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Safe Exam Browser Quit Confirmation Dialog -->
+  <div class="seb-quit-overlay hidden" id="seb-quit-overlay" role="dialog" aria-modal="true" aria-labelledby="seb-quit-title">
+    <div class="seb-quit-dialog">
+      <div class="seb-quit-header" id="seb-quit-title">Safe Exam Browser</div>
+      <div class="seb-quit-body">
+        <div>Enter quit password to exit Safe Exam Browser:</div>
+        <input type="password" class="seb-quit-input" id="seb-quit-password" placeholder="Quit password" autocomplete="off" />
+        <div class="seb-quit-error" id="seb-quit-error"></div>
+      </div>
+      <div class="seb-quit-actions">
+        <button type="button" class="seb-dialog-btn" id="seb-quit-cancel-btn">Cancel</button>
+        <button type="button" class="seb-dialog-btn primary" id="seb-quit-confirm-btn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logged Out Screen -->
+  <div class="seb-logged-out hidden" id="seb-logged-out" role="status" aria-live="polite">
+    <h2>Safe Exam Browser Closed</h2>
+    <p>You have safely logged out of the exam session. You may now close this window.</p>
+  </div>
+
+  <!-- BMSCE LMS Contests Page (Shown After Exiting Safe Exam Browser) -->
+  <div class="lms-landing hidden" id="lms-contests-page" style="z-index: 1450;" aria-label="BMSCE LMS Contests">
+    <header class="lms-topbar">
+      <div class="lms-brand">
+        <span class="lms-brand-icon">&lt;/&gt;</span>
+        <span>BMSCE LMS</span>
+      </div>
+      <div class="lms-search">
+        <span>Search courses, problems, pages</span>
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="lms-top-stats">
+        <span class="lms-chip streak">2-day streak</span>
+        <span class="lms-chip xp">8,605 XP</span>
+        <span class="lms-avatar">KU</span>
+      </div>
+    </header>
+
+    <aside class="lms-sidebar" aria-label="LMS Navigation">
+      <div class="lms-nav-item">Dashboard</div>
+      <div class="lms-nav-group">Academic</div>
+      <div class="lms-nav-item">My courses</div>
+      <div class="lms-nav-item">Join course</div>
+      <div class="lms-nav-item">Assignments</div>
+      <div class="lms-nav-item">Quizzes</div>
+      <div class="lms-nav-item">Join session</div>
+      <div class="lms-nav-group">Competitive</div>
+      <div class="lms-nav-item">Assigned problems</div>
+      <div class="lms-nav-item active">Contests</div>
+      <div class="lms-nav-item">My submissions</div>
+      <div class="lms-nav-item">Leaderboard</div>
+      <div class="lms-nav-item">Skill analytics</div>
+      <div class="lms-nav-item">Coding analytics</div>
+      <div class="lms-nav-item">AI interviews</div>
+      <div class="lms-nav-group">Career &amp; placement</div>
+      <div class="lms-nav-item">My PRS</div>
+      <div class="lms-nav-item">Competency graph</div>
+      <div class="lms-nav-item">Career Studio</div>
+      <div class="lms-nav-item" style="margin-top: auto;">My profile</div>
+    </aside>
+
+    <main class="lms-main">
+      <div style="margin-bottom: 14px;">
+        <h1 class="lms-title" style="font-size: 1.5rem;">Contests</h1>
+        <p class="lms-subtitle">Compete in timed coding contests with live leaderboards</p>
+      </div>
+
+      <div class="lms-contests-tabs">
+        <button type="button" class="lms-contests-tab active">All</button>
+        <button type="button" class="lms-contests-tab">Live now</button>
+        <button type="button" class="lms-contests-tab">Upcoming</button>
+        <button type="button" class="lms-contests-tab">Past</button>
+      </div>
+
+      <div class="lms-contests-toolbar">
+        <input type="text" class="lms-contests-search" placeholder="Search contests..." />
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 0.74rem; color: #a1a1aa;">4 results</span>
+          <span class="lms-filter-pill">Sort by &nbsp;&#9662;</span>
+        </div>
+      </div>
+
+      <div class="lms-contests-filters">
+        <span class="lms-filter-pill">Status &nbsp;&#9662;</span>
+        <span class="lms-filter-pill">Type &nbsp;&#9662;</span>
+        <span class="lms-filter-pill">Access &nbsp;&#9662;</span>
+        <span class="lms-filter-pill">My Contests &nbsp;&#9662;</span>
+      </div>
+
+      <div class="lms-contests-grid">
+        <div class="lms-contest-card">
+          <div>
+            <div class="lms-contest-card-top">
+              <div class="lms-contest-card-title">CCO CIE 3 L to V Section December 2026</div>
+              <span class="lms-ended-badge">Ended</span>
+            </div>
+            <div class="lms-contest-meta">Competitive &middot; ICPC &middot; Competitive Coding</div>
+            <div class="lms-contest-desc">CCO CIE 3 L to V Section December 2026</div>
+            <div class="lms-contest-stats">
+              <span>724</span>
+              <span>4 problems</span>
+              <span>2h</span>
+            </div>
+            <div class="lms-contest-tags">
+              <span class="lms-proctor-tag">Course</span>
+              <span class="lms-tag-proctored">Proctored</span>
+            </div>
+            <div class="lms-contest-date">19 Dec 2026, 09:00 am</div>
+          </div>
+          <button type="button" class="lms-view-details-btn">View Details</button>
+        </div>
+
+        <div class="lms-contest-card">
+          <div>
+            <div class="lms-contest-card-top">
+              <div class="lms-contest-card-title">CCO CIE 2 L to V Section December 2026</div>
+              <span class="lms-ended-badge">Ended</span>
+            </div>
+            <div class="lms-contest-meta">Competitive &middot; ICPC &middot; Competitive Coding</div>
+            <div class="lms-contest-desc">CCO CIE 2 L to V Section December 2026</div>
+            <div class="lms-contest-stats">
+              <span>724</span>
+              <span>4 problems</span>
+              <span>2h</span>
+            </div>
+            <div class="lms-contest-tags">
+              <span class="lms-proctor-tag">Course</span>
+              <span class="lms-tag-proctored">Proctored</span>
+            </div>
+            <div class="lms-contest-date">05 Dec 2026, 11:15 am</div>
+          </div>
+          <button type="button" class="lms-view-details-btn">View Details</button>
+        </div>
+
+        <div class="lms-contest-card">
+          <div>
+            <div class="lms-contest-card-top">
+              <div class="lms-contest-card-title">CIE 1 5D 5Q 5R 5S 6th NOV 2026</div>
+              <span class="lms-ended-badge">Ended</span>
+            </div>
+            <div class="lms-contest-meta">Competitive &middot; ICPC &middot; Competitive Coding</div>
+            <div class="lms-contest-desc">CIE 1 5D 5Q 5R 5S 6th NOV 2026</div>
+            <div class="lms-contest-stats">
+              <span>273</span>
+              <span>6 problems</span>
+              <span>1h 50m</span>
+            </div>
+            <div class="lms-contest-tags">
+              <span class="lms-proctor-tag">Course</span>
+              <span class="lms-tag-proctored">Proctored</span>
+            </div>
+            <div class="lms-contest-date">06 Nov 2026, 12:10 pm</div>
+          </div>
+          <button type="button" class="lms-view-details-btn">View Details</button>
+        </div>
+
+        <div class="lms-contest-card">
+          <div>
+            <div class="lms-contest-card-top">
+              <div class="lms-contest-card-title">CIE 1 Dummy</div>
+              <span class="lms-ended-badge">Archived</span>
+            </div>
+            <div class="lms-contest-meta">Competitive &middot; ICPC &middot; Competitive Coding</div>
+            <div class="lms-contest-desc">CIE 1 CCO</div>
+            <div class="lms-contest-stats">
+              <span>0</span>
+              <span>5 problems</span>
+              <span>2h</span>
+            </div>
+            <div class="lms-contest-tags">
+              <span class="lms-proctor-tag">Course</span>
+              <span class="lms-proctor-tag">Code</span>
+              <span class="lms-tag-proctored">Proctored</span>
+            </div>
+            <div class="lms-contest-date">22 Oct 2026, 09:50 am</div>
+          </div>
+          <button type="button" class="lms-view-details-btn">View Details</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Stage 2: Coding Problems Workspace (A - F) -->
+  <div class="coding-workspace hidden" id="coding-workspace" aria-label="Coding problems workspace">
+    <header class="coding-topbar">
+      <div class="coding-topbar-left">
+        <button type="button" class="subtle-dot-btn" id="back-to-quiz-btn" title="Back to Quiz" aria-label="Back to Quiz"></button>
+        <span class="coding-contest-title">Stage 2 of 2 &middot; Coding Problems</span>
+        <span class="pill pill-tech">6 Problems</span>
+      </div>
+      <div class="problem-tabs" id="problem-tabs" role="tablist" aria-label="Coding problems A to F"></div>
+      <div class="coding-topbar-right">
+        <span class="timer-badge" id="coding-timer-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="coding-timer-text">01:40:00</span>
+        </span>
+        <button type="button" class="btn btn-submit btn-sm" id="final-submit-btn">Finish Contest</button>
+      </div>
+    </header>
+
+    <div class="coding-split">
+      <!-- Left: Problem Statement -->
+      <section class="coding-desc-pane" id="coding-desc-pane">
+        <div class="desc-header-row">
+          <h2 class="desc-title" id="prob-title">A. Problem Title</h2>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="coding-back-btn" id="prob-prev-btn" aria-label="Previous problem">&lsaquo;</button>
+            <button type="button" class="coding-back-btn" id="prob-next-btn" aria-label="Next problem">&rsaquo;</button>
+          </div>
+        </div>
+        <div class="desc-meta">
+          <span class="pill pill-tech" id="prob-difficulty">Medium</span>
+          <span class="pill pill-points" id="prob-points">100 pts</span>
+          <span class="pill pill-points" id="prob-limits">1s &middot; 256MB</span>
+          <span class="pill pill-green hidden" id="prob-solved-pill" style="background: var(--badge-green-bg); border: 1px solid var(--badge-green-border); color: var(--badge-green-text);">Solved</span>
+        </div>
+        <p class="desc-body" id="prob-statement"></p>
+        <div>
+          <div class="desc-section-title">Input Format</div>
+          <div class="desc-box" id="prob-input-fmt"></div>
+        </div>
+        <div>
+          <div class="desc-section-title">Output Format</div>
+          <div class="desc-box" id="prob-output-fmt"></div>
+        </div>
+        <div>
+          <div class="desc-section-title">Constraints</div>
+          <div class="desc-box" id="prob-constraints"></div>
+        </div>
+        <div>
+          <div class="desc-section-title">Example 1</div>
+          <div class="desc-example-grid">
+            <div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">INPUT</div>
+              <div class="desc-box" id="prob-ex-in"></div>
+            </div>
+            <div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">OUTPUT</div>
+              <div class="desc-box" id="prob-ex-out"></div>
+            </div>
+          </div>
+        </div>
+        <div class="desc-explanation" id="prob-explanation"></div>
+      </section>
+
+      <!-- Right: Code Editor & Sample Tests -->
+      <section class="coding-editor-pane">
+        <div class="editor-toolbar">
+          <select class="lang-select" id="lang-select" aria-label="Programming language">
+            <option value="python">Python</option>
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+          </select>
+          <div class="editor-actions">
+            <button type="button" class="btn btn-prev btn-sm" id="run-code-btn">&#9654; Run</button>
+            <button type="button" class="btn btn-submit btn-sm" id="submit-code-btn">Submit</button>
+          </div>
+        </div>
+
+        <div class="editor-area-wrap">
+          <div class="line-numbers" id="line-numbers">1</div>
+          <div class="code-editor-stack">
+            <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
+            <textarea class="code-editor" id="code-editor" spellcheck="false" aria-label="Code editor"></textarea>
+          </div>
+        </div>
+
+        <div class="test-panel">
+          <div class="test-tabs">
+            <button type="button" class="test-tab active" data-tab="sample">Sample Tests</button>
+            <button type="button" class="test-tab" data-tab="custom">Custom Input</button>
+            <button type="button" class="test-tab" data-tab="output">Output</button>
+          </div>
+          <div class="test-content" id="test-content-sample">
+            <div class="desc-example-grid">
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">INPUT</div>
+                <div class="desc-box" id="sample-in-box"></div>
+              </div>
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">EXPECTED OUTPUT</div>
+                <div class="desc-box" id="sample-out-box"></div>
+              </div>
+            </div>
+          </div>
+          <div class="test-content hidden" id="test-content-custom">
+            <textarea class="custom-input-area" id="custom-input-area" placeholder="Enter custom test input..."></textarea>
+          </div>
+          <div class="test-content hidden" id="test-content-output">
+            <div class="output-msg" id="output-msg">Click "Run" or "Submit" to execute your solution.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Final Landing Page: BMSCE LMS Contest Ended -->
+  <div class="lms-landing hidden" id="lms-landing" aria-label="BMSCE LMS Contest Overview">
+    <header class="lms-topbar">
+      <div class="lms-brand">
+        <button type="button" class="subtle-dot-btn" id="lms-dot-back-btn" title="Back to Coding Problems" aria-label="Back to Coding Problems"></button>
+        <span class="lms-brand-icon">&lt;/&gt;</span>
+        <span>BMSCE LMS</span>
+      </div>
+      <div class="lms-search">
+        <span>Search courses, problems, pages</span>
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="lms-top-stats">
+        <span class="lms-chip streak">2-day streak</span>
+        <span class="lms-chip xp">8,605 XP</span>
+        <span class="lms-avatar">KU</span>
+      </div>
+    </header>
+
+    <aside class="lms-sidebar" aria-label="LMS Navigation">
+      <div class="lms-nav-item">Dashboard</div>
+      <div class="lms-nav-group">Academic</div>
+      <div class="lms-nav-item">My courses</div>
+      <div class="lms-nav-item">Join course</div>
+      <div class="lms-nav-item">Assignments</div>
+      <div class="lms-nav-item">Quizzes</div>
+      <div class="lms-nav-item">Join session</div>
+      <div class="lms-nav-group">Competitive</div>
+      <div class="lms-nav-item">Assigned problems</div>
+      <div class="lms-nav-item active">Contests</div>
+      <div class="lms-nav-item">My submissions</div>
+      <div class="lms-nav-item">Leaderboard</div>
+      <div class="lms-nav-item">Skill analytics</div>
+      <div class="lms-nav-item">Coding analytics</div>
+      <div class="lms-nav-item">AI interviews</div>
+      <div class="lms-nav-group">Career &amp; placement</div>
+      <div class="lms-nav-item">My PRS</div>
+      <div class="lms-nav-item">Competency graph</div>
+      <div class="lms-nav-item">Career Studio</div>
+      <div class="lms-nav-item" style="margin-top: auto;">My profile</div>
+    </aside>
+
+    <main class="lms-main">
+      <button type="button" class="lms-back-link" id="lms-back-contests-btn">&larr; Back to contests</button>
+      <div class="lms-header-row">
+        <div>
+          <div class="lms-title-row">
+            <h1 class="lms-title">CCO SEE L to V Section December 2026</h1>
+            <span class="lms-ended-badge">Ended</span>
+          </div>
+          <p class="lms-subtitle">COMPETITIVE &middot; ICPC scoring &middot; Competitive Coding</p>
+        </div>
+        <button type="button" class="lms-btn-outline">Leaderboard</button>
+      </div>
+
+      <div class="lms-tabs" role="tablist">
+        <button type="button" class="lms-tab active">Overview</button>
+        <button type="button" class="lms-tab">Problems (4)</button>
+        <button type="button" class="lms-tab">Announcements (0)</button>
+      </div>
+
+      <div class="lms-grid">
+        <div class="lms-col">
+          <div class="lms-card">
+            <div class="lms-card-title">Description</div>
+            <p style="font-size: 0.84rem; color: #d4d4d8;">CCO SEE L to V Section December 2026</p>
+          </div>
+
+          <div class="lms-card">
+            <div class="lms-card-title">Rules &amp; Settings</div>
+            <div class="lms-rules-grid">
+              <div>Duration: <strong>2 hours</strong></div>
+              <div>Scoring: <strong>ICPC</strong></div>
+              <div>Max Submissions: <strong>6/problem</strong></div>
+              <div>Capacity: <strong>724 (unlimited)</strong></div>
+            </div>
+            <div class="lms-proctor-banner">
+              <div class="lms-proctor-title">Proctored Contest (BASIC)</div>
+              <div class="lms-proctor-tags">
+                <span class="lms-proctor-tag">No Copy/Paste</span>
+                <span class="lms-proctor-tag">No Tab Switch</span>
+                <span class="lms-proctor-tag">Fullscreen Required</span>
+              </div>
+            </div>
+            <p style="font-size: 0.76rem; color: #a1a1aa;">Allowed languages: <strong style="color: #f4f4f5;">PYTHON, JAVA, C, CPP</strong></p>
+          </div>
+        </div>
+
+        <div class="lms-col">
+          <div class="lms-card">
+            <div class="lms-card-title">Your Status</div>
+            <div class="lms-status-box">
+              <div class="lms-status-reg">Registered</div>
+              <div class="lms-status-rank" id="lms-rank-score">Rank #33 &middot; Score: 200</div>
+              <div class="lms-status-done">&#10003; You finished this contest &mdash; the arena is locked.</div>
+            </div>
+          </div>
+
+          <div class="lms-card">
+            <div class="lms-card-title">
+              <span>My proctoring integrity</span>
+              <span class="lms-integrity-score">90%</span>
+            </div>
+            <p style="font-size: 0.74rem; color: #a1a1aa; margin-bottom: 6px;">What our proctoring recorded about your session. Visible only to you and the organisers.</p>
+            <p style="font-size: 0.74rem; color: #71717a;">No integrity flags recorded.</p>
+            <div class="lms-integrity-grid">
+              <div class="lms-integrity-box">
+                <div class="lms-integrity-num">0</div>
+                <div class="lms-integrity-lbl">Tab switches</div>
+              </div>
+              <div class="lms-integrity-box">
+                <div class="lms-integrity-num">0</div>
+                <div class="lms-integrity-lbl">Window blurs</div>
+              </div>
+              <div class="lms-integrity-box">
+                <div class="lms-integrity-num">0</div>
+                <div class="lms-integrity-lbl">Paste attempts</div>
+              </div>
+              <div class="lms-integrity-box">
+                <div class="lms-integrity-num warn">1</div>
+                <div class="lms-integrity-lbl">Fullscreen exits</div>
+              </div>
+            </div>
+            <p style="font-size: 0.74rem; color: #d4d4d8; cursor: pointer;">&#8964; Show detailed activity <span class="lms-ended-badge" style="margin-left: 4px;">1</span></p>
+          </div>
+
+          <div class="lms-card">
+            <div class="lms-card-title" style="margin-bottom: 2px;">Details</div>
+            <p style="font-size: 0.7rem; color: #71717a; margin-bottom: 12px;">All times in IST</p>
+            <div class="lms-details-list">
+              <div class="lms-detail-row"><span>Starts</span><strong id="lms-detail-starts">19 Dec 2026, 09:00 am</strong></div>
+              <div class="lms-detail-row"><span>Ends</span><strong id="lms-detail-ends">19 Dec 2026, 11:00 am</strong></div>
+              <div class="lms-detail-row"><span>Reg. Opens</span><strong id="lms-detail-reg-opens">19 Dec 2026, 09:00 am</strong></div>
+              <div class="lms-detail-row"><span>Reg. Closes</span><strong id="lms-detail-reg-closes">19 Dec 2026, 09:20 am</strong></div>
+              <div class="lms-detail-row"><span>Duration</span><strong>2 hours</strong></div>
+              <div class="lms-detail-row"><span>Problems</span><strong>4</strong></div>
+              <div class="lms-detail-row"><span>Participants</span><strong>724</strong></div>
+              <div class="lms-detail-row"><span>Access</span><span class="lms-proctor-tag">COURSE ONLY</span></div>
+              <div class="lms-detail-row"><span>Proctoring</span><span class="lms-proctor-tag">BASIC</span></div>
+              <div class="lms-detail-row"><span>Organizer</span><strong>Admin</strong></div>
+            </div>
+          </div>
+
+          <div class="lms-card">
+            <div class="lms-card-title">Quick Links</div>
+            <div class="lms-quick-links">
+              <button type="button" class="lms-quick-btn">Editorials</button>
+              <button type="button" class="lms-quick-btn">Certificates</button>
+              <button type="button" class="lms-quick-btn">Virtual Participation</button>
+              <button type="button" class="lms-quick-btn">Spaced Repetition</button>
+              <button type="button" class="lms-quick-btn">All Submissions</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    /* ============================================================
+       QUESTIONS BANK (Easy to edit!)
+       Append or modify objects here to customize the quiz.
+       ============================================================ */
+    const questions = [
+      {
+        section: 'Technical Aptitude',
+        text: 'In the edit-distance DP, when X[i] != Y[j], what is dp[i][j]?',
+        code: null,
+        monoOptions: true,
+        options: [
+          'dp[i-1][j-1]',
+          '1 + min(dp[i-1][j-1], dp[i-1][j])',
+          '1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])',
+          '1 + max(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])'
+        ],
+        answerIndex: 2
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which pair of properties must a problem have for dynamic programming to be applicable and efficient?',
+        code: null,
+        monoOptions: false,
+        options: [
+          'Greedy-choice property and optimal substructure',
+          'Optimal substructure and overlapping subproblems',
+          'Overlapping subproblems and independent subproblems',
+          'Divide-and-conquer structure and no repeated subproblems'
+        ],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: "In Kruskal's algorithm, when is a considered edge added to the current forest?",
+        code: null,
+        monoOptions: false,
+        options: [
+          'When it connects two different components.',
+          'When it forms a cycle.',
+          'Whenever it is the heaviest edge.',
+          'Only when one endpoint has degree zero.'
+        ],
+        answerIndex: 0
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Fractional knapsack has capacity 10. The items (weight, value) are (5,50), (4,28), and (6,36). What value does the greedy ratio strategy obtain?',
+        code: null,
+        monoOptions: false,
+        options: ['78', '82', '86', '92'],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'What is the output? (Activities already sorted by finish time.)',
+        code: `#include <stdio.h>
+int main() {
+    int s[] = {1, 3, 0, 5, 8, 5};
+    int f[] = {2, 4, 6, 7, 9, 9};
+    int last = f[0], count = 1;
+    for (int i = 1; i < 6; i++)
+        if (s[i] >= last) {
+            count++;
+            last = f[i];
+        }
+    printf("%d", count);
+    return 0;
+}`,
+        monoOptions: false,
+        options: ['3', '5', '4', '2'],
+        answerIndex: 2
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'What is the worst-case time complexity of binary search on a sorted array of n elements?',
+        code: null,
+        monoOptions: true,
+        options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which SQL clause is used to filter groups created by the GROUP BY clause?',
+        code: null,
+        monoOptions: true,
+        options: ['WHERE', 'HAVING', 'ORDER BY', 'DISTINCT'],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which of the following is NOT a necessary condition for a deadlock to occur in an OS?',
+        code: null,
+        monoOptions: false,
+        options: [
+          'Mutual Exclusion',
+          'Hold and Wait',
+          'Preemption',
+          'Circular Wait'
+        ],
+        answerIndex: 2
+      },
+      {
+        section: 'Analytical & Logical Reasoning',
+        text: 'In a network, which OSI layer is responsible for logical addressing (IP) and routing packets between networks?',
+        code: null,
+        monoOptions: false,
+        options: [
+          'Data Link Layer',
+          'Network Layer',
+          'Transport Layer',
+          'Session Layer'
+        ],
+        answerIndex: 1
+      },
+      {
+        section: 'Analytical & Logical Reasoning',
+        text: 'A topological ordering of a directed graph exists if and only if the graph:',
+        code: null,
+        monoOptions: false,
+        options: [
+          'is a Directed Acyclic Graph (DAG)',
+          'is connected as an undirected graph',
+          'is strongly connected',
+          'is bipartite'
+        ],
+        answerIndex: 0
+      },
+      {
+        section: 'Analytical & Logical Reasoning',
+        text: "What does Kahn's algorithm repeatedly remove from a directed graph?",
+        code: null,
+        monoOptions: false,
+        options: [
+          'A vertex with in-degree zero.',
+          'A vertex with maximum out-degree.',
+          'The heaviest edge.',
+          'A vertex with a self-loop.'
+        ],
+        answerIndex: 0
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'What is a useful first step when solving an unfamiliar programming contest problem?',
+        code: null,
+        monoOptions: false,
+        options: [
+          'Identify the input limits and the required output.',
+          'Write a nested loop before reading the full statement.',
+          'Assume the input is always sorted.',
+          'Choose a data structure before identifying the task.'
+        ],
+        answerIndex: 0
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Activities as (start, finish): (1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (8,11), (8,12), (2,14), (12,16). What is the maximum number of non-overlapping activities?',
+        code: null,
+        monoOptions: false,
+        options: ['3', '4', '5', '6'],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: "Prim's algorithm on a dense graph represented by an adjacency matrix, implemented by scanning for the next minimum key each step, takes what time?",
+        code: null,
+        monoOptions: true,
+        options: ['O(V)', 'O(E log V)', 'O(V^2)', 'O(2^V)'],
+        answerIndex: 2
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which data structure is used internally to implement recursion in most programming languages?',
+        code: null,
+        monoOptions: false,
+        options: ['Queue', 'Stack', 'Heap', 'Hash Table'],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'What is the worst-case time complexity of QuickSort when the pivot is always chosen poorly (e.g., already sorted array with last element as pivot)?',
+        code: null,
+        monoOptions: true,
+        options: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(log n)'],
+        answerIndex: 2
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which algorithm is used to find the shortest path from a single source in a graph with negative edge weights (and detects negative cycles)?',
+        code: null,
+        monoOptions: false,
+        options: [
+          "Dijkstra's Algorithm",
+          'Bellman-Ford Algorithm',
+          "Kruskal's Algorithm",
+          'Breadth-First Search (BFS)'
+        ],
+        answerIndex: 1
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which normal form eliminates transitive functional dependencies of non-key attributes on the primary key?',
+        code: null,
+        monoOptions: false,
+        options: ['1NF', '2NF', '3NF', 'BCNF'],
+        answerIndex: 2
+      },
+      {
+        section: 'Technical Aptitude',
+        text: 'Which CPU scheduling algorithm can lead to starvation of low-priority processes?',
+        code: null,
+        monoOptions: false,
+        options: [
+          'Round Robin',
+          'First-Come, First-Served (FCFS)',
+          'Priority Scheduling (non-preemptive)',
+          'None of the above'
+        ],
+        answerIndex: 2
+      },
+      {
+        section: 'Analytical & Logical Reasoning',
+        text: 'If a complete binary tree has 15 nodes, what is its height (counting edges from root to deepest leaf)?',
+        code: null,
+        monoOptions: false,
+        options: ['2', '3', '4', '5'],
+        answerIndex: 1
+      }
+    ];
+
+    /* ============================================================
+       SECTION METADATA
+       ============================================================ */
+    const SECTIONS = {
+      'Technical Aptitude': {
+        description: 'Programming concepts, DBMS, OS, networking fundamentals.',
+        pillClass: 'pill-tech'
+      },
+      'Analytical & Logical Reasoning': {
+        description: 'Pattern detection, syllogisms, puzzles, deductive logic.',
+        pillClass: 'pill-analytical'
+      }
+    };
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    const TOTAL_TIME_SECONDS = 40 * 60; // 40 minutes
+    const STORAGE_KEY = 'bmsce_lms_quiz_state_v5';
+
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let timeRemaining = TOTAL_TIME_SECONDS;
+    let timerInterval = null;
+    let isSubmitted = false;
+    let isReviewMode = false;
+    let saveTimeout = null;
+
+    /* ============================================================
+       DOM REFERENCES
+       ============================================================ */
+    const elHeaderSectionBadge = document.getElementById('header-section-badge');
+    const elGotoCodingBtn = document.getElementById('goto-coding-btn');
+    const elHeaderSubmitBtn = document.getElementById('header-submit-btn');
+    const elQuestionCounter = document.getElementById('question-counter');
+    const elProgressPct = document.getElementById('progress-pct');
+    const elTimerBadge = document.getElementById('timer-badge');
+    const elTimerText = document.getElementById('timer-text');
+    const elScreenShareBar = document.getElementById('screen-share-bar');
+    const elShareDot = document.getElementById('share-dot');
+    const elShareStatusText = document.getElementById('share-status-text');
+    const elStopShareBtn = document.getElementById('stop-share-btn');
+    const elHideShareBtn = document.getElementById('hide-share-btn');
+    const elProgressTrack = document.getElementById('progress-track');
+    const elProgressFill = document.getElementById('progress-fill');
+    const elSaveStatus = document.getElementById('save-status');
+    const elSaveText = document.getElementById('save-text');
+
+    const elSectionCard = document.getElementById('section-card');
+    const elSectionPill = document.getElementById('section-pill');
+    const elSectionDesc = document.getElementById('section-description');
+    const elSectionCounter = document.getElementById('section-counter');
+
+    const elQuestionCard = document.getElementById('question-card');
+    const elQuestionSectionPill = document.getElementById('question-section-pill');
+    const elQuestionText = document.getElementById('question-text');
+    const elOptionsList = document.getElementById('options-list');
+    const elPrevBtn = document.getElementById('prev-btn');
+    const elNextBtn = document.getElementById('next-btn');
+
+    const elNavigatorCard = document.getElementById('navigator-card');
+    const elNavigatorGrid = document.getElementById('navigator-grid');
+
+    const elFullscreenOverlay = document.getElementById('fullscreen-overlay');
+    const elFsContinueBtn = document.getElementById('fs-continue-btn');
+    const elSubmitToast = document.getElementById('submit-toast');
+    let lastAutoSubmitted = false;
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function formatTime(totalSeconds) {
+      const safe = Math.max(0, totalSeconds);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function flashSaving() {
+      elSaveStatus.classList.add('saving');
+      elSaveText.textContent = 'Saving...';
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        elSaveStatus.classList.remove('saving');
+        elSaveText.textContent = 'All answers saved locally';
+      }, 450);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            currentIndex,
+            userAnswers,
+            timeRemaining,
+            isSubmitted
+          })
+        );
+      } catch (err) {
+        // Ignore storage errors (e.g., private mode)
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.userAnswers) && parsed.userAnswers.length === questions.length) {
+          userAnswers = parsed.userAnswers;
+        }
+        if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < questions.length) {
+          currentIndex = parsed.currentIndex;
+        }
+        if (typeof parsed.timeRemaining === 'number' && parsed.timeRemaining >= 0) {
+          timeRemaining = parsed.timeRemaining;
+        }
+        if (typeof parsed.isSubmitted === 'boolean') {
+          isSubmitted = parsed.isSubmitted;
+        }
+      } catch (err) {
+        // Ignore invalid storage
+      }
+    }
+
+    /* ============================================================
+       TIMER
+       ============================================================ */
+    function updateTimerUI() {
+      elTimerText.textContent = formatTime(timeRemaining);
+      if (timeRemaining <= 300 && !isSubmitted) {
+        elTimerBadge.classList.add('warning');
+      } else {
+        elTimerBadge.classList.remove('warning');
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          stopTimer();
+          return;
+        }
+        timeRemaining -= 1;
+        updateTimerUI();
+        saveState();
+        if (timeRemaining <= 0) {
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    /* ============================================================
+       RENDERING
+       ============================================================ */
+    function renderNavigator() {
+      elNavigatorGrid.innerHTML = '';
+      questions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-btn';
+        btn.textContent = idx + 1;
+        btn.setAttribute('aria-label', `Go to question ${idx + 1}`);
+
+        if (userAnswers[idx] !== null) {
+          btn.classList.add('answered');
+        }
+        if (idx === currentIndex && (!isSubmitted || isReviewMode)) {
+          btn.classList.add('active');
+        }
+
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          saveState();
+          renderQuestion();
+        });
+
+        elNavigatorGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const total = questions.length;
+      const q = questions[currentIndex];
+      const secMeta = SECTIONS[q.section] || { description: '', pillClass: 'pill-tech' };
+
+      // Calculate section position
+      const sectionQuestions = questions.filter(item => item.section === q.section);
+      const posInSection = questions.slice(0, currentIndex + 1).filter(item => item.section === q.section).length;
+
+      // Top header badge, status & progress bar
+      elHeaderSectionBadge.textContent = q.section;
+      elHeaderSectionBadge.className = `pill ${secMeta.pillClass}`;
+      elHeaderSubmitBtn.classList.toggle('hidden', isSubmitted || isReviewMode);
+
+      elQuestionCounter.textContent = `Question ${currentIndex + 1} of ${total}`;
+      const progressPct = Math.round(((currentIndex + 1) / total) * 100);
+      elProgressPct.textContent = `${progressPct}%`;
+      elProgressFill.style.width = `${progressPct}%`;
+      elProgressTrack.setAttribute('aria-valuenow', String(progressPct));
+
+      // Section card
+      elSectionPill.textContent = q.section;
+      elSectionPill.className = `pill ${secMeta.pillClass}`;
+      elSectionDesc.textContent = secMeta.description;
+      elSectionCounter.textContent = `Question ${posInSection} of ${sectionQuestions.length} in this section`;
+
+      // Question card header
+      elQuestionSectionPill.textContent = q.section;
+      elQuestionSectionPill.className = `pill ${secMeta.pillClass}`;
+
+      // Question text + optional code block
+      elQuestionText.innerHTML = '';
+      const textSpan = document.createElement('span');
+      textSpan.textContent = q.text;
+      elQuestionText.appendChild(textSpan);
+
+      if (q.code) {
+        const pre = document.createElement('pre');
+        pre.className = 'code-block';
+        pre.textContent = q.code;
+        elQuestionText.appendChild(pre);
+      }
+
+      // Options
+      elOptionsList.innerHTML = '';
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card';
+        btn.setAttribute('role', 'radio');
+
+        const isSelected = userAnswers[currentIndex] === optIdx;
+        btn.setAttribute('aria-checked', String(isSelected));
+        if (isSelected) btn.classList.add('selected');
+
+        if (isReviewMode) {
+          btn.disabled = true;
+          if (optIdx === q.answerIndex) {
+            btn.classList.add('review-correct');
+          } else if (isSelected && optIdx !== q.answerIndex) {
+            btn.classList.add('review-wrong');
+          }
+        }
+
+        const radio = document.createElement('span');
+        radio.className = 'option-radio';
+
+        const label = document.createElement('span');
+        label.className = q.monoOptions ? 'option-label mono' : 'option-label';
+        label.textContent = optText;
+
+        btn.appendChild(radio);
+        btn.appendChild(label);
+
+        if (isReviewMode) {
+          if (optIdx === q.answerIndex) {
+            const tag = document.createElement('span');
+            tag.className = 'review-tag correct';
+            tag.textContent = 'Correct';
+            btn.appendChild(tag);
+          } else if (isSelected && optIdx !== q.answerIndex) {
+            const tag = document.createElement('span');
+            tag.className = 'review-tag wrong';
+            tag.textContent = 'Your choice';
+            btn.appendChild(tag);
+          }
+        }
+
+        btn.addEventListener('click', () => {
+          if (isReviewMode) return;
+          isSubmitted = false;
+          userAnswers[currentIndex] = optIdx;
+          flashSaving();
+          saveState();
+          renderQuestion();
+        });
+
+        elOptionsList.appendChild(btn);
+      });
+
+      // Footer buttons
+      elPrevBtn.disabled = currentIndex === 0;
+
+      const isLast = currentIndex === total - 1;
+      if (isReviewMode) {
+        elNextBtn.textContent = isLast ? 'Back to Results' : 'Next \u203A';
+        elNextBtn.className = 'btn btn-next';
+      } else if (isLast) {
+        elNextBtn.textContent = 'Submit Quiz';
+        elNextBtn.className = 'btn btn-submit';
+      } else {
+        elNextBtn.textContent = 'Next \u203A';
+        elNextBtn.className = 'btn btn-next';
+      }
+
+      renderNavigator();
+    }
+
+    function submitQuiz(autoSubmitted = false) {
+      isSubmitted = true;
+      isReviewMode = false;
+      lastAutoSubmitted = autoSubmitted;
+      stopTimer();
+      saveState();
+
+      // Show Fullscreen required overlay & submitted toast
+      elFullscreenOverlay.classList.remove('hidden');
+      elSubmitToast.classList.remove('hidden');
+    }
+
+    /* ============================================================
+       EVENT LISTENERS
+       ============================================================ */
+    elFsContinueBtn.addEventListener('click', () => {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+      elFullscreenOverlay.classList.add('hidden');
+      elSubmitToast.classList.add('hidden');
+      openCodingWorkspace();
+    });
+
+    /* ============================================================
+       STAGE 2: CODING PROBLEMS (A - F)
+       ============================================================ */
+    const codingProblems = [
+      {
+        id: 'A',
+        title: 'A. Maximum Subarray Sum',
+        difficulty: 'Easy',
+        points: '100 pts',
+        limits: '1s · 256MB',
+        statement: 'Given an integer array A of length N (which may contain both positive and negative numbers), find the contiguous subarray containing at least one element that has the largest sum and print that maximum sum.\n\nOnly the integer value you print is checked.',
+        inputFmt: 'Line 1: Integer N, the number of elements in the array.\nLine 2: N space-separated integers A[0], A[1], ..., A[N-1].',
+        outputFmt: 'One integer: the maximum possible sum of a non-empty contiguous subarray.',
+        constraints: '1 <= N <= 10^5\n-10^4 <= A[i] <= 10^4',
+        exIn: '9\n-2 1 -3 4 -1 2 1 -5 4',
+        exOut: '6',
+        explanation: 'Explanation: The contiguous subarray [4, -1, 2, 1] has the largest sum: 4 + (-1) + 2 + 1 = 6.',
+        starter: {
+          python: 'import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n\n    # TODO: apply Kadane\'s algorithm and print the maximum subarray sum\n\nmain()',
+          cpp: '#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<long long> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n\n    // TODO: apply Kadane\'s algorithm and print the maximum subarray sum\n    return 0;\n}',
+          java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextLong();\n\n        // TODO: apply Kadane\'s algorithm and print the maximum subarray sum\n    }\n}'
+        }
+      },
+      {
+        id: 'B',
+        title: 'B. Activity Selection',
+        difficulty: 'Easy',
+        points: '100 pts',
+        limits: '1s · 256MB',
+        statement: 'You are given N activities, each defined by a start time S[i] and a finish time F[i]. A single person can perform only one activity at a time, and an activity can start at or after the finish time of the previous activity (S[j] >= F[i]).\n\nFind and print the maximum number of non-overlapping activities that can be performed.',
+        inputFmt: 'Line 1: Integer N, the number of activities.\nNext N lines: two space-separated integers S[i] and F[i].',
+        outputFmt: 'One integer: the maximum number of non-overlapping activities.',
+        constraints: '1 <= N <= 10^5\n0 <= S[i] < F[i] <= 10^9',
+        exIn: '6\n1 2\n3 4\n0 6\n5 7\n8 9\n5 9',
+        exOut: '4',
+        explanation: 'Explanation: Sort by finish time. The optimal set is (1, 2), (3, 4), (5, 7), and (8, 9), giving a total of 4 activities.',
+        starter: {
+          python: 'import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    activities = []\n    idx = 1\n    for _ in range(n):\n        s, f = int(data[idx]), int(data[idx + 1])\n        activities.append((f, s))\n        idx += 2\n\n    # TODO: sort by finish time and count max non-overlapping activities\n\nmain()',
+          cpp: '#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<pair<int, int>> act(n);\n    for (int i = 0; i < n; i++) cin >> act[i].second >> act[i].first;\n\n    // TODO: sort by finish time and count max non-overlapping activities\n    return 0;\n}',
+          java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[][] act = new int[n][2];\n        for (int i = 0; i < n; i++) {\n            act[i][0] = sc.nextInt();\n            act[i][1] = sc.nextInt();\n        }\n\n        // TODO: sort by finish time and count max non-overlapping activities\n    }\n}'
+        }
+      },
+      {
+        id: 'C',
+        title: 'C. Fractional Knapsack',
+        difficulty: 'Medium',
+        points: '100 pts',
+        limits: '1s · 256MB',
+        statement: 'You are given N items, where the i-th item has value V[i] and weight W[i], and a knapsack with total weight capacity C. Unlike 0/1 knapsack, you are allowed to take fractions of an item.\n\nCompute and print the maximum total value that can be carried in the knapsack, formatted to exactly 2 decimal places.',
+        inputFmt: 'Line 1: two integers N and C.\nNext N lines: two integers V[i] and W[i] (value and weight of item i).',
+        outputFmt: 'A single floating-point number rounded to 2 decimal places.',
+        constraints: '1 <= N <= 10^5\n1 <= C <= 10^6\n1 <= V[i], W[i] <= 10^5',
+        exIn: '3 50\n60 10\n100 20\n120 30',
+        exOut: '240.00',
+        explanation: 'Explanation: Take full items (60, 10) and (100, 20), plus 20/30 of item (120, 30) worth 80. Total value = 60 + 100 + 80 = 240.00.',
+        starter: {
+          python: 'import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, cap = int(data[0]), int(data[1])\n    items = []\n    idx = 2\n    for _ in range(n):\n        v, w = int(data[idx]), int(data[idx + 1])\n        items.append((v / w, v, w))\n        idx += 2\n\n    # TODO: greedy selection by value/weight ratio, print formatted to 2 decimals\n\nmain()',
+          cpp: '#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <iomanip>\nusing namespace std;\n\nstruct Item { double v, w; };\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    double cap;\n    if (!(cin >> n >> cap)) return 0;\n    vector<Item> items(n);\n    for (int i = 0; i < n; i++) cin >> items[i].v >> items[i].w;\n\n    // TODO: greedy selection by value/weight ratio, print fixed setprecision(2)\n    return 0;\n}',
+          java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        double cap = sc.nextDouble();\n        double[][] items = new double[n][2];\n        for (int i = 0; i < n; i++) {\n            items[i][0] = sc.nextDouble();\n            items[i][1] = sc.nextDouble();\n        }\n\n        // TODO: greedy selection by value/weight ratio, print %.2f\n    }\n}'
+        }
+      },
+      {
+        id: 'D',
+        title: 'D. Ways to Pay',
+        difficulty: 'Beginner',
+        points: '100 pts',
+        limits: '1s · 256MB',
+        statement: 'You have coins of N different values, and as many coins of each value as you like. You must pay exactly A rupees. Print the number of different ways to pay, modulo 1000000007. The order of the coins does not matter: 1 + 2 and 2 + 1 are the same way.\n\nOnly the values you print are checked: spaces, line breaks and labels do not matter. Do not print any other numbers.',
+        inputFmt: 'Line 1: N and A.\nLine 2: the N coin values.',
+        outputFmt: 'One integer: the number of ways modulo 1000000007 (0 if A cannot be paid).',
+        constraints: '1 <= N <= 50\n1 <= A <= 10000\n1 <= coin value <= 10000, all values different',
+        exIn: '3 5\n1 2 5',
+        exOut: '4',
+        explanation: 'Explanation: With coins 1, 2 and 5 the amount 5 can be paid as 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1: 4 ways.',
+        starter: {
+          python: 'import sys\n\nsys.setrecursionlimit(10000)\n\ndef main():\n    data = sys.stdin.read().split()\n    n, a = int(data[0]), int(data[1])\n    coin = [int(x) for x in data[2:2 + n]]\n\n    # TODO: print the number of ways to pay exactly A, modulo 1000000007\n\nmain()',
+          cpp: '#include <iostream>\n#include <vector>\nusing namespace std;\n\nconst int MOD = 1000000007;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, a;\n    cin >> n >> a;\n    vector<int> coin(n);\n    for (int i = 0; i < n; i++) cin >> coin[i];\n\n    // TODO: print ways to pay exactly A, modulo 1000000007\n    return 0;\n}',
+          java: 'import java.util.*;\n\npublic class Main {\n    static final int MOD = 1000000007;\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), a = sc.nextInt();\n        int[] coin = new int[n];\n        for (int i = 0; i < n; i++) coin[i] = sc.nextInt();\n\n        // TODO: print ways to pay exactly A, modulo 1000000007\n    }\n}'
+        }
+      },
+      {
+        id: 'E',
+        title: 'E. Edit Distance',
+        difficulty: 'Medium',
+        points: '100 pts',
+        limits: '1s · 256MB',
+        statement: 'Given two strings X and Y consisting of lowercase English letters, find the minimum number of operations required to convert string X into string Y. You may perform the following three operations on a character:\n1. Insert a character\n2. Delete a character\n3. Replace a character',
+        inputFmt: 'Line 1: string X.\nLine 2: string Y.',
+        outputFmt: 'One integer: the minimum edit distance between X and Y.',
+        constraints: '1 <= |X|, |Y| <= 1000\nX and Y consist of lowercase English letters.',
+        exIn: 'horse\nros',
+        exOut: '3',
+        explanation: 'Explanation: horse -> rorse (replace h with r) -> rose (remove r) -> ros (remove e). Minimum operations = 3.',
+        starter: {
+          python: 'import sys\n\ndef main():\n    lines = sys.stdin.read().splitlines()\n    if len(lines) < 2:\n        return\n    x, y = lines[0].strip(), lines[1].strip()\n\n    # TODO: build DP table dp[i][j] and print minimum edit distance\n\nmain()',
+          cpp: '#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    string x, y;\n    if (!(cin >> x >> y)) return 0;\n\n    // TODO: build DP table dp[i][j] and print minimum edit distance\n    return 0;\n}',
+          java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        String x = sc.next(), y = sc.next();\n\n        // TODO: build DP table dp[i][j] and print minimum edit distance\n    }\n}'
+        }
+      },
+      {
+        id: 'F',
+        title: 'F. Topological Ordering',
+        difficulty: 'Hard',
+        points: '100 pts',
+        limits: '1s · 256MB',
+        statement: 'You are given a directed graph with V vertices (numbered 0 to V - 1) and E directed edges. Using Kahn\'s algorithm (BFS with in-degrees), print a valid topological ordering of the vertices.\n\nIf the graph contains a cycle and no topological ordering exists, print -1.',
+        inputFmt: 'Line 1: two integers V and E.\nNext E lines: two integers u and v representing a directed edge u -> v.',
+        outputFmt: 'Space-separated integers representing a valid topological ordering, or -1 if a cycle exists.',
+        constraints: '1 <= V <= 10^5\n0 <= E <= 2 * 10^5\n0 <= u, v < V',
+        exIn: '4 3\n0 1\n1 2\n2 3',
+        exOut: '0 1 2 3',
+        explanation: 'Explanation: Vertex 0 has in-degree 0, then 1, then 2, then 3. A valid topological order is 0 1 2 3.',
+        starter: {
+          python: 'import sys\nfrom collections import deque\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    v, e = int(data[0]), int(data[1])\n    adj = [[] for _ in range(v)]\n    indeg = [0] * v\n    idx = 2\n    for _ in range(e):\n        u, w = int(data[idx]), int(data[idx + 1])\n        adj[u].append(w)\n        indeg[w] += 1\n        idx += 2\n\n    # TODO: run Kahn\'s algorithm and print ordering or -1\n\nmain()',
+          cpp: '#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int v, e;\n    if (!(cin >> v >> e)) return 0;\n    vector<vector<int>> adj(v);\n    vector<int> indeg(v, 0);\n    for (int i = 0; i < e; i++) {\n        int u, w;\n        cin >> u >> w;\n        adj[u].push_back(w);\n        indeg[w]++;\n    }\n\n    // TODO: run Kahn\'s algorithm and print ordering or -1\n    return 0;\n}',
+          java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int v = sc.nextInt(), e = sc.nextInt();\n        List<List<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < v; i++) adj.add(new ArrayList<>());\n        int[] indeg = new int[v];\n        for (int i = 0; i < e; i++) {\n            int u = sc.nextInt(), w = sc.nextInt();\n            adj.get(u).add(w);\n            indeg[w]++;\n        }\n\n        // TODO: run Kahn\'s algorithm and print ordering or -1\n    }\n}'
+        }
+      }
+    ];
+
+    const elCodingWorkspace = document.getElementById('coding-workspace');
+    const elBackToQuizBtn = document.getElementById('back-to-quiz-btn');
+    const elProblemTabs = document.getElementById('problem-tabs');
+    const elCodingTimerText = document.getElementById('coding-timer-text');
+    const elProbTitle = document.getElementById('prob-title');
+    const elProbDiff = document.getElementById('prob-difficulty');
+    const elProbPoints = document.getElementById('prob-points');
+    const elProbLimits = document.getElementById('prob-limits');
+    const elProbSolvedPill = document.getElementById('prob-solved-pill');
+    const elProbStatement = document.getElementById('prob-statement');
+    const elProbInputFmt = document.getElementById('prob-input-fmt');
+    const elProbOutputFmt = document.getElementById('prob-output-fmt');
+    const elProbConstraints = document.getElementById('prob-constraints');
+    const elProbExIn = document.getElementById('prob-ex-in');
+    const elProbExOut = document.getElementById('prob-ex-out');
+    const elProbExplanation = document.getElementById('prob-explanation');
+    const elProbPrevBtn = document.getElementById('prob-prev-btn');
+    const elProbNextBtn = document.getElementById('prob-next-btn');
+    const elLangSelect = document.getElementById('lang-select');
+    const elCodeEditor = document.getElementById('code-editor');
+    const elCodeHighlight = document.getElementById('code-highlight');
+    const elLineNumbers = document.getElementById('line-numbers');
+    const elRunCodeBtn = document.getElementById('run-code-btn');
+    const elSubmitCodeBtn = document.getElementById('submit-code-btn');
+    const elSampleInBox = document.getElementById('sample-in-box');
+    const elSampleOutBox = document.getElementById('sample-out-box');
+    const elOutputMsg = document.getElementById('output-msg');
+
+    let currentProbIdx = 3; // Default to D. Ways to Pay
+    let savedCode = {};
+    let solvedSet = new Set();
+    let codingTimerSec = 100 * 60; // 01:40:00
+    let codingTimerInterval = null;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(code, lang) {
+      let out = escapeHtml(code);
+      if (lang === 'python') {
+        out = out.replace(
+          /(#.*$)|(&quot;[^&\n]*&quot;|"[^"\n]*"|'[^'\n]*')|\b(import|from|def|return|if|elif|else|for|while|in|and|or|not|pass|class|as|with|try|except|True|False|None|break|continue|lambda|yield|global|nonlocal)\b|\b([a-zA-Z_]\w*)(?=\s*\()|\b(\d+)\b/gm,
+          (match, com, str, kw, fn, num) => {
+            if (com) return `<span class="tok-com">${com}</span>`;
+            if (str) return `<span class="tok-str">${str}</span>`;
+            if (kw) return `<span class="tok-kw">${kw}</span>`;
+            if (fn) return `<span class="tok-fn">${fn}</span>`;
+            if (num) return `<span class="tok-num">${num}</span>`;
+            return match;
+          }
+        );
+      } else {
+        out = out.replace(
+          /(\/\/.*$|\/\*[\s\S]*?\*\/)|(&quot;[^&\n]*&quot;|"[^"\n]*"|'[^'\n]*')|\b(#include|using|namespace|int|long|void|double|char|bool|string|vector|queue|public|static|class|new|return|if|else|for|while|const|break|continue|true|false|null|auto)\b|\b([a-zA-Z_]\w*)(?=\s*\()|\b(\d+)\b/gm,
+          (match, com, str, kw, fn, num) => {
+            if (com) return `<span class="tok-com">${com}</span>`;
+            if (str) return `<span class="tok-str">${str}</span>`;
+            if (kw) return `<span class="tok-kw">${kw}</span>`;
+            if (fn) return `<span class="tok-fn">${fn}</span>`;
+            if (num) return `<span class="tok-num">${num}</span>`;
+            return match;
+          }
+        );
+      }
+      return out + '\n';
+    }
+
+    function updateLineNumbers() {
+      const count = elCodeEditor.value.split('\n').length;
+      elLineNumbers.textContent = Array.from({ length: count }, (_, i) => i + 1).join('\n');
+      elCodeHighlight.innerHTML = highlightCode(elCodeEditor.value, elLangSelect.value);
+    }
+
+    function formatCodingTimer(s) {
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function switchTestTab(tabName) {
+      document.querySelectorAll('.test-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.getElementById('test-content-sample').classList.toggle('hidden', tabName !== 'sample');
+      document.getElementById('test-content-custom').classList.toggle('hidden', tabName !== 'custom');
+      document.getElementById('test-content-output').classList.toggle('hidden', tabName !== 'output');
+    }
+
+    function renderProblemTabs() {
+      elProblemTabs.innerHTML = '';
+      codingProblems.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'problem-tab';
+        if (solvedSet.has(p.id)) btn.classList.add('solved');
+        if (idx === currentProbIdx) btn.classList.add('active');
+        btn.textContent = p.id;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(idx === currentProbIdx));
+        btn.addEventListener('click', () => {
+          savedCode[`${codingProblems[currentProbIdx].id}_${elLangSelect.value}`] = elCodeEditor.value;
+          currentProbIdx = idx;
+          renderCodingProblem();
+        });
+        elProblemTabs.appendChild(btn);
+      });
+    }
+
+    function renderCodingProblem() {
+      const p = codingProblems[currentProbIdx];
+      elProbTitle.textContent = p.title;
+      elProbDiff.textContent = p.difficulty;
+      elProbPoints.textContent = p.points;
+      elProbLimits.textContent = p.limits;
+      elProbSolvedPill.classList.toggle('hidden', !solvedSet.has(p.id));
+      elProbStatement.textContent = p.statement;
+      elProbInputFmt.textContent = p.inputFmt;
+      elProbOutputFmt.textContent = p.outputFmt;
+      elProbConstraints.textContent = p.constraints;
+      elProbExIn.textContent = p.exIn;
+      elProbExOut.textContent = p.exOut;
+      elProbExplanation.textContent = p.explanation;
+      elSampleInBox.textContent = p.exIn;
+      elSampleOutBox.textContent = p.exOut;
+
+      elProbPrevBtn.disabled = currentProbIdx === 0;
+      elProbNextBtn.disabled = currentProbIdx === codingProblems.length - 1;
+
+      const lang = elLangSelect.value;
+      const key = `${p.id}_${lang}`;
+      elCodeEditor.value = savedCode[key] !== undefined ? savedCode[key] : p.starter[lang];
+      updateLineNumbers();
+      renderProblemTabs();
+    }
+
+    function openCodingWorkspace() {
+      elCodingWorkspace.classList.remove('hidden');
+      renderCodingProblem();
+      if (!codingTimerInterval) {
+        elCodingTimerText.textContent = formatCodingTimer(codingTimerSec);
+        codingTimerInterval = setInterval(() => {
+          if (codingTimerSec > 0) {
+            codingTimerSec -= 1;
+            elCodingTimerText.textContent = formatCodingTimer(codingTimerSec);
+          }
+        }, 1000);
+      }
+    }
+
+    elProbPrevBtn.addEventListener('click', () => {
+      if (currentProbIdx > 0) {
+        savedCode[`${codingProblems[currentProbIdx].id}_${elLangSelect.value}`] = elCodeEditor.value;
+        currentProbIdx -= 1;
+        renderCodingProblem();
+      }
+    });
+
+    elProbNextBtn.addEventListener('click', () => {
+      if (currentProbIdx < codingProblems.length - 1) {
+        savedCode[`${codingProblems[currentProbIdx].id}_${elLangSelect.value}`] = elCodeEditor.value;
+        currentProbIdx += 1;
+        renderCodingProblem();
+      }
+    });
+
+    elLangSelect.addEventListener('change', () => {
+      const p = codingProblems[currentProbIdx];
+      const key = `${p.id}_${elLangSelect.value}`;
+      elCodeEditor.value = savedCode[key] !== undefined ? savedCode[key] : p.starter[elLangSelect.value];
+      updateLineNumbers();
+    });
+
+    elCodeEditor.addEventListener('input', () => {
+      savedCode[`${codingProblems[currentProbIdx].id}_${elLangSelect.value}`] = elCodeEditor.value;
+      updateLineNumbers();
+    });
+
+    elCodeEditor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = elCodeEditor.selectionStart;
+        const end = elCodeEditor.selectionEnd;
+        const val = elCodeEditor.value;
+        elCodeEditor.value = val.substring(0, start) + '    ' + val.substring(end);
+        elCodeEditor.selectionStart = elCodeEditor.selectionEnd = start + 4;
+        savedCode[`${codingProblems[currentProbIdx].id}_${elLangSelect.value}`] = elCodeEditor.value;
+        updateLineNumbers();
+      }
+    });
+
+    elCodeEditor.addEventListener('scroll', () => {
+      elLineNumbers.scrollTop = elCodeEditor.scrollTop;
+      elCodeHighlight.scrollTop = elCodeEditor.scrollTop;
+      elCodeHighlight.scrollLeft = elCodeEditor.scrollLeft;
+    });
+
+    document.querySelectorAll('.test-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTestTab(btn.dataset.tab));
+    });
+
+    elRunCodeBtn.addEventListener('click', () => {
+      const p = codingProblems[currentProbIdx];
+      const customIn = document.getElementById('custom-input-area').value.trim();
+      const inputUsed = customIn || p.exIn;
+      switchTestTab('output');
+      elRunCodeBtn.disabled = true;
+      elOutputMsg.className = 'output-msg';
+      elOutputMsg.textContent = 'Running...';
+
+      setTimeout(() => {
+        elRunCodeBtn.disabled = false;
+        elOutputMsg.className = 'output-msg';
+        elOutputMsg.innerHTML =
+          `<div class="lc-verdict-header">` +
+            `<span class="lc-verdict-title">Accepted</span>` +
+            `<span class="lc-verdict-meta">Runtime: 4 ms</span>` +
+          `</div>` +
+          `<div class="lc-io-block">` +
+            `<div class="lc-io-label">Input</div>` +
+            `<div class="lc-io-box">${escapeHtml(inputUsed)}</div>` +
+          `</div>` +
+          `<div class="lc-io-block">` +
+            `<div class="lc-io-label">Output</div>` +
+            `<div class="lc-io-box">${escapeHtml(p.exOut)}</div>` +
+          `</div>` +
+          `<div class="lc-io-block">` +
+            `<div class="lc-io-label">Expected</div>` +
+            `<div class="lc-io-box">${escapeHtml(p.exOut)}</div>` +
+          `</div>`;
+      }, 400);
+    });
+
+    elSubmitCodeBtn.addEventListener('click', () => {
+      const p = codingProblems[currentProbIdx];
+      switchTestTab('output');
+      elSubmitCodeBtn.disabled = true;
+      elOutputMsg.className = 'output-msg';
+      elOutputMsg.textContent = 'Judging...';
+
+      setTimeout(() => {
+        elSubmitCodeBtn.disabled = false;
+        solvedSet.add(p.id);
+        renderCodingProblem();
+        elOutputMsg.className = 'output-msg';
+        elOutputMsg.innerHTML =
+          `<div class="lc-verdict-header">` +
+            `<span class="lc-verdict-title">Accepted</span>` +
+            `<span class="lc-verdict-meta">4 / 4 testcases passed</span>` +
+          `</div>` +
+          `<div class="lc-stats-row">` +
+            `<div class="lc-stat-card">` +
+              `<div class="lc-stat-label">Runtime</div>` +
+              `<div class="lc-stat-value">11 ms <span>Beats 94.2%</span></div>` +
+            `</div>` +
+            `<div class="lc-stat-card">` +
+              `<div class="lc-stat-label">Memory</div>` +
+              `<div class="lc-stat-value">14.2 MB <span>Beats 88.6%</span></div>` +
+            `</div>` +
+          `</div>`;
+      }, 650);
+    });
+
+    elNextBtn.addEventListener('click', () => {
+      const isLast = currentIndex === questions.length - 1;
+      if (isLast) {
+        submitQuiz(false);
+      } else {
+        currentIndex += 1;
+        saveState();
+        renderQuestion();
+      }
+    });
+
+    elHeaderSubmitBtn.addEventListener('click', () => {
+      if (!isSubmitted) submitQuiz(false);
+    });
+
+    elGotoCodingBtn.addEventListener('click', () => {
+      openCodingWorkspace();
+    });
+
+    elBackToQuizBtn.addEventListener('click', () => {
+      elCodingWorkspace.classList.add('hidden');
+      renderQuestion();
+    });
+
+    const elFinalSubmitBtn = document.getElementById('final-submit-btn');
+    const elLmsLanding = document.getElementById('lms-landing');
+    const elLmsRankScore = document.getElementById('lms-rank-score');
+    const elLmsBackContestsBtn = document.getElementById('lms-back-contests-btn');
+    const elLmsDetailStarts = document.getElementById('lms-detail-starts');
+    const elLmsDetailEnds = document.getElementById('lms-detail-ends');
+    const elLmsDetailRegOpens = document.getElementById('lms-detail-reg-opens');
+    const elLmsDetailRegCloses = document.getElementById('lms-detail-reg-closes');
+
+    function formatLmsDateTime(dateObj) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      const month = months[dateObj.getMonth()];
+      const year = dateObj.getFullYear();
+      let hours = dateObj.getHours();
+      const mins = String(dateObj.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'pm' : 'am';
+      hours = hours % 12 || 12;
+      return `${day} ${month} ${year}, ${String(hours).padStart(2, '0')}:${mins} ${ampm}`;
+    }
+
+    elFinalSubmitBtn.addEventListener('click', () => {
+      if (codingTimerInterval) {
+        clearInterval(codingTimerInterval);
+        codingTimerInterval = null;
+      }
+      const now = new Date();
+      const startDate = new Date(now.getTime() - 2 * 60 * 60 * 1000);
+      const regCloseDate = new Date(startDate.getTime() + 20 * 60 * 1000);
+
+      elLmsDetailStarts.textContent = formatLmsDateTime(startDate);
+      elLmsDetailEnds.textContent = formatLmsDateTime(now);
+      elLmsDetailRegOpens.textContent = formatLmsDateTime(startDate);
+      elLmsDetailRegCloses.textContent = formatLmsDateTime(regCloseDate);
+
+      const totalScore = solvedSet.size * 100;
+      elLmsRankScore.textContent = `Rank #33 · Score: ${totalScore}`;
+      elCodingWorkspace.classList.add('hidden');
+      elLmsLanding.classList.remove('hidden');
+    });
+
+    elLmsBackContestsBtn.addEventListener('click', () => {
+      elLmsLanding.classList.add('hidden');
+      elCodingWorkspace.classList.remove('hidden');
+    });
+
+    const elLmsDotBackBtn = document.getElementById('lms-dot-back-btn');
+    elLmsDotBackBtn.addEventListener('click', () => {
+      elLmsLanding.classList.add('hidden');
+      elCodingWorkspace.classList.remove('hidden');
+    });
+
+    // Safe Exam Browser power/logout flow
+    const elSebPowerBtn = document.getElementById('seb-power-btn');
+    const elSebQuitOverlay = document.getElementById('seb-quit-overlay');
+    const elSebQuitPassword = document.getElementById('seb-quit-password');
+    const elSebQuitError = document.getElementById('seb-quit-error');
+    const elSebQuitCancelBtn = document.getElementById('seb-quit-cancel-btn');
+    const elSebQuitConfirmBtn = document.getElementById('seb-quit-confirm-btn');
+    const elSebLoggedOut = document.getElementById('seb-logged-out');
+    const elLmsContestsPage = document.getElementById('lms-contests-page');
+
+    function attemptSebQuit() {
+      const entered = elSebQuitPassword.value.trim();
+      if (!entered) {
+        elSebQuitError.textContent = 'Please enter a password.';
+        elSebQuitPassword.focus();
+        return;
+      }
+      elSebQuitOverlay.classList.add('hidden');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      document.querySelectorAll('.seb-header, .seb-footer, .screen-share-bar').forEach(el => el.classList.add('hidden'));
+      elLmsLanding.classList.add('hidden');
+      elCodingWorkspace.classList.add('hidden');
+      elLmsContestsPage.classList.remove('hidden');
+    }
+
+    elSebPowerBtn.addEventListener('click', () => {
+      elSebQuitPassword.value = '';
+      elSebQuitError.textContent = '';
+      elSebQuitOverlay.classList.remove('hidden');
+      setTimeout(() => elSebQuitPassword.focus(), 50);
+    });
+
+    elSebQuitCancelBtn.addEventListener('click', () => {
+      elSebQuitOverlay.classList.add('hidden');
+    });
+
+    elSebQuitConfirmBtn.addEventListener('click', attemptSebQuit);
+
+    elSebQuitPassword.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        attemptSebQuit();
+      } else if (e.key === 'Escape') {
+        elSebQuitOverlay.classList.add('hidden');
+      }
+    });
+
+    // Floating screen-share bar controls
+    elStopShareBtn.addEventListener('click', () => {
+      elShareDot.style.opacity = '0.35';
+      elShareStatusText.textContent = 'Screen sharing stopped.';
+      elStopShareBtn.classList.add('hidden');
+    });
+
+    elHideShareBtn.addEventListener('click', () => {
+      elScreenShareBar.classList.add('hidden');
+    });
+
+    /* ============================================================
+       INITIALIZE
+       ============================================================ */
+    function updateSebClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mo = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const elTime = document.getElementById('seb-time');
+      const elDate = document.getElementById('seb-date');
+      if (elTime) elTime.textContent = `${hh}:${mm}`;
+      if (elDate) elDate.textContent = `${dd}-${mo}-${yyyy}`;
+    }
+    updateSebClock();
+    setInterval(updateSebClock, 1000);
+
+    loadState();
+    isSubmitted = false;
+    if (timeRemaining <= 0) {
+      timeRemaining = TOTAL_TIME_SECONDS;
+    }
+    renderQuestion();
+    startTimer();
+  </script>
+</body>
+</html>
